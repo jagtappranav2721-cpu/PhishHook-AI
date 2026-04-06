@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <header>
+            <div class="logo-area">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shield-icon">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <h1>PhishHook AI</h1>
+            </div>
+            <p>Real-time detection for malicious URLs</p>
+        </header>
+
+        <div class="search-section">
+            <form id="detection-form">
+                <div class="input-group">
+                    <svg class="url-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                    <input type="text" id="url-input" placeholder="https://example.com" autocomplete="off" required>
+                    <button type="submit" id="check-btn">Analyze</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+            <p>Extracting domain features in real-time...</p>
+        </div>
+
+        <div id="result-section" class="hidden glass-panel-inner">
+            <div class="result-header">
+                <h2 id="status-text"></h2>
+                <div class="confidence-badge">
+                    <span id="confidence-score">0%</span> Confidence
+                </div>
+            </div>
+            
+            <div class="feature-bar-wrapper">
+                <div class="feature-progress" id="confidence-bar"></div>
+            </div>
+
+            <div class="analysis-details">
+                <h3>Key Feature Context</h3>
+                <ul class="feature-list" id="feature-list">
+                    <!-- Javascript populates this -->
+                </ul>
+            </div>
+        </div>
+        
+        <div class="importance-section glass-panel-inner hidden" id="importance-section">
+            <h3>Machine Learning Feature Importance</h3>
+            <img src="{{ url_for('static', filename='feature_importance.png') }}" class="responsive-img" alt="Feature Importance">
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

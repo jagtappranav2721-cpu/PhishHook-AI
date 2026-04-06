@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "PhishGuard Detector",
+    "version": "1.0",
+    "description": "Scans current URL for phishing signatures.",
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "http://localhost:5000/*",
+        "<all_urls>"
+    ]
+}

@@ -1,0 +1,12 @@
+Flask
+scikit-learn
+pandas
+numpy
+scipy
+xgboost
+requests
+urllib3
+beautifulsoup4
+python-whois
+tldextract
+jupyterlab
