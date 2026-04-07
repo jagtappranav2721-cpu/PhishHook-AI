@@ -63,5 +63,10 @@ def predict():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+import os
+
+if __name__ == "__main__":
+    # Get port from environment variable, default to 5000
+    port = int(os.environ.get("PORT", 5000))
+    # Bind to 0.0.0.0 to make it accessible to Render
+    app.run(host="0.0.0.0", port=port)
